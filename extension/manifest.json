@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "Isolated Attachment Viewer",
+  "version": "0.1.0",
+  "description": "Send attachments to a remote isolated renderer and preview safe screenshots.",
+  "permissions": [
+    "contextMenus",
+    "activeTab",
+    "scripting",
+    "storage"
+  ],
+  "host_permissions": [
+    "https://your-backend.example.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Isolated Viewer"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://mail.google.com/*"
+      ],
+      "js": [
+        "content_script.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
